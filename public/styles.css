@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light dark;
+  --bg: radial-gradient(1200px 800px at 20% -10%, #1b2a4b 0%, transparent 60%),
+         radial-gradient(1200px 800px at 120% 110%, #4b1b3a 0%, transparent 60%),
+         #0b0b0b;
+  --card: #101214;
+  --elev: #161a1d;
+  --fg: #f2f2f2;
+  --muted: #a1a1a1;
+  --accent: #6aa7ff;
+  --accent-2: #a06aff;
+  --border: #222;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  height: 100%;
+}
+
+.sidebar {
+  padding: 16px;
+  border-right: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent 40%);
+}
+
+.brand {
+  display:flex; align-items:center; gap:10px; margin-bottom: 10px;
+}
+.brand .logo {
+  width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); display:grid; place-items:center; font-weight:800; color:#00122a;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.main {
+  padding: 16px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+}
+
+.toolbar { display:flex; gap:8px; align-items:center; justify-content: space-between; }
+
+.dropzone {
+  border: 1.5px dashed #3a3a3a;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--elev);
+  transition: border-color 0.2s ease, transform 0.1s ease;
+}
+.dropzone:hover { border-color: var(--accent); transform: translateY(-1px); cursor: pointer; }
+
+.chips { display:flex; gap:8px; flex-wrap: wrap; margin-top:6px; }
+.chip { padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: #121416; color: var(--fg); font-size: 12px; cursor:pointer; }
+.chip.selected { border-color: var(--accent); background: linear-gradient(180deg, rgba(106,167,255,0.2), transparent 60%); }
+
+.preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  height: calc(100vh - 220px);
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.panel.checker {
+  background: 
+    linear-gradient(45deg, #0000 25%, #ffffff10 25% 50%, #0000 50% 75%, #ffffff10 75%) 0 0/20px 20px,
+    linear-gradient(45deg, #ffffff10 25%, #0000 25% 50%, #ffffff10 50% 75%, #0000 75%) 10px 10px/20px 20px,
+    var(--card);
+}
+.panel canvas, .panel img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+label { display:block; margin-top: 10px; font-size: 13px; color: var(--muted); }
+select, input[type="range"], input[type="color"], button {
+  width: 100%; margin-top: 6px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background:#15181b; color: var(--fg);
+}
+button.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #00122a; border: none; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.row { display:flex; gap:8px; align-items:center; }
+.legend { font-size: 12px; color: var(--muted); }
+
+.compare-swipe { position: relative; width: 100%; height: 100%; }
+.compare-swipe .imgA, .compare-swipe .imgB { position:absolute; inset:0; object-fit: contain; width:100%; height:100%; }
+.compare-swipe .imgB { clip-path: inset(0 0 0 var(--split,50%)); }
+.compare-swipe .slider { position: absolute; left: calc(var(--split,50%)); top: 0; bottom: 0; width: 2px; background: var(--accent); box-shadow: 0 0 0 1px rgba(255,255,255,0.2); }
+.compare-swipe .handle { position:absolute; left: calc(var(--split,50%) - 10px); top: 50%; transform: translateY(-50%); width:20px; height:20px; border-radius: 50%; background: var(--accent); border:2px solid #00122a; }
+.compare-swipe { cursor: ew-resize; user-select: none; }
+
+.spinner { width:22px; height:22px; border:3px solid #ffffff22; border-top-color: var(--accent); border-radius:50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.overlay-busy { position: fixed; inset: 0; display:grid; place-items:center; background: rgba(0,0,0,0.3); backdrop-filter: blur(1px); z-index: 50; }
